@@ -38,7 +38,7 @@
 | **1.0.0 正式版已完整接入** | 账号登录、**GT（9 色）+ HT（12 色 / 5 内饰）双车型 3D 车模**、**Carbon v8.1 三规格桌面小组件（4×3 / 4×2 / 4×1，免开 App 控车）**、全量远程车控（挂 P 挡放行 / 行驶中拦截）、**电池温控**、空调温度/风量开启前预设、Carbon 滚轮预约（空调/充电/哨兵）、蓝牙数字钥匙（7 跳建钥 / 无感解闭锁 / 校准 / 同 `keyId` 云端重签 / 云端应急钥匙 `0626` / `00 10` 实时帧）、公共权益充电全链路（20km 筛选 / 分时电价 / 扫码 / HTTP+WS 启停结算）、**车外画面面板内嵌直播 + 竖屏全屏**、驻车照片与定位、行程统计（Carbon 三列日期滚轮）、分层存储清理。 |
 | **当前边界 / 待后续规划** | ① 纯蓝牙离线按键主动控车（`58 20` 依赖系统 TEE 密钥绑定，蓝牙当前用于无感解闭锁与实时车况读取，主动控车走云端通道与云端应急钥匙）；② 多车同屏日常切换管理与门牌级逆地理编码；③ 蓝牙离车落锁震动反馈与划掉多任务后的进程保活增强；④ 哨兵历史告警事件列表（待补服务端事件接口）。实际功能随车辆配置、网络与账号授权情况生效。 |
 
-> 说明：下方部分界面截图截取自 Carbon 界面评审预览，用于展示交互布局与功能结构，实际数据以本人实车上报为准。
+> 说明：下方界面截图截取自 Carbon v8 设计评审与桌面小组件 Carbon v8.1 渲染预览，用于展示实际界面布局与交互形态，截图中的数据为演示值。
 
 <a name="hyptec-changelog"></a>
 
@@ -59,8 +59,9 @@
 ## 🚘 爱车 · 双车型 3D 车模、车况与常用车控
 
 <p align="center">
-  <img src="screenshots/home.png" width="245" alt="爱车首页，展示续航、电量、3D 车模与常用车控">
-  <img src="screenshots/vehicle-status.png" width="245" alt="车辆概览，俯视图旁展示四轮胎压和胎温">
+  <img src="screenshots/home.png" width="230" alt="Carbon v8 爱车首页，展示续航、电量、3D 车模与常用车控">
+  <img src="screenshots/home-dark.png" width="230" alt="Carbon v8 深色爱车首页">
+  <img src="screenshots/vehicle-status.png" width="230" alt="车辆概览，720x960 分层俯视图与四轮胎压胎温">
 </p>
 
 - **GT / HT 双车型实时 3D 车模**：支持 2023 款昊铂 GT（9 款原厂车漆、前双旋翼门撑杆与全车联动）与昊铂 HT（12 款外漆、5 款内饰、39 组动画），默认按当前车辆自动匹配，也可在设置中手动切换展示车型。每日 `18:30–06:00` 自动切换星空夜色光照，驻车静止自动停帧零空转。
@@ -68,23 +69,26 @@
 - **车况概览与分层俯视图**：查看总里程、续航、电量、四轮胎压/胎温、车内温度、制动液状态与最近车控回执；720×960 分层俯视图精准高亮四门、门锁、车窗与尾门状态。
 - **常用车控与驻车保护**：默认提供车门锁、车窗、后备厢与哨兵模式；挂 P 挡且驻车制动拉紧时下车后仍可正常远控，真实行驶中自动拦截车身控车请求并给出中文提示；支持 HTTP 长连接复用与高频黄金窗口回读提速。
 
-### 🧩 编辑首页与全部功能
+### 🧩 编辑首页、全部功能与 3D 展厅
 
 <p align="center">
-  <img src="screenshots/dashboard-edit.png" width="245" alt="编辑首页，已调整车窗与车锁顺序并将蓝牙钥匙移入常用车控">
-  <img src="screenshots/all-controls.png" width="245" alt="全部功能，按场景分类查看入口">
+  <img src="screenshots/dashboard-edit.png" width="230" alt="编辑首页，支持跨区移动与排序">
+  <img src="screenshots/all-controls.png" width="230" alt="全部功能，Apple Hierarchical v3.1 图标与电池温控入口">
+  <img src="screenshots/model-gallery.png" width="230" alt="展开 3D 展厅，支持剪刀门、行驶姿态、双闪与 9 色车漆切换">
 </p>
 
 - **爱车 → 编辑**：自由调整「常用车控」「主要功能」「更多功能」，支持拖动排序、跨区移动与恢复默认布局。
-- **爱车 → 全部功能**：按车身与守护、座舱舒适、能源与出行、车辆钥匙分类集中访问，包含「电池温控」与「车机传图」（选图预览并发送至当前绑定车辆）。
+- **爱车 → 全部功能**：按车身与守护、座舱舒适、能源与出行、车辆钥匙分类集中访问，置顶「电池温控」入口并提供「车机传图」（选图预览并发送至当前绑定车辆）。
 
 <details>
-<summary>展开查看 3D 展厅、深色爱车与车机传图</summary>
+<summary>展开查看 GT 9 色 + HT 12 色原厂漆画廊与车机传图</summary>
 
 <p align="center">
-  <img src="screenshots/model-gallery.png" width="220" alt="展开 3D 展车，查看剪刀门与车漆选择">
-  <img src="screenshots/home-dark.png" width="220" alt="深色爱车首页">
-  <img src="screenshots/photo-transfer.png" width="220" alt="车机传图，选择图片与确认发送车辆">
+  <img src="screenshots/paints-21-gallery.png" width="680" alt="GT 9 色与 HT 12 色共计 21 款原厂车漆 3D 资产画廊">
+</p>
+
+<p align="center">
+  <img src="screenshots/photo-transfer.png" width="245" alt="车机传图，选择图片与确认发送车辆">
 </p>
 
 </details>
@@ -95,10 +99,30 @@
 
 无需打开主应用，即可在安卓桌面直接查看电量续航并完成控车：
 
+<p align="center">
+  <img src="screenshots/widget-gt-all.png" width="235" alt="Carbon v8.1 GT 浅色昼间三规格（4x3 / 4x2 / 4x1）桌面效果">
+  <img src="screenshots/widget-ht-dark-charge.png" width="235" alt="Carbon v8.1 HT 深色星夜快充三规格桌面效果">
+  <img src="screenshots/widget-confirm-5s.png" width="250" alt="桌面小组件点击控车时的 5 秒原位轻确认条">
+</p>
+
 - **三大规格全覆盖**：新增 **`4×3「天际大舷窗」`**（外层透明格 + 内层 `196dp` 垂直居中卡片）、**`4×2`** 与 **`4×1`** 三种规格，适配不同桌面网格。
 - **全卡无缝昼夜天空 & 深浅色同步**：升级 `1032×588` @3x 全卡无缝蓝天淡云 / 深蓝星月背景，严格跟随系统深色模式切换文字与光学玻璃按键对比度，抗系统大字体不裁切。
-- **GT / HT 专属适配 & 车漆同步**：按当前有效车型自动选用 GT 或 HT SUV 专属布局（默认同步爱车页车漆，也可单独覆盖）；支持直接展示「电池温控运行中」。
-- **App 内视觉自定义**：设置页移除原生下拉框，轻点实时预览内的任意按键即可弹出 **Carbon 3×3 视觉图标选择器**自由互换功能槽位；桌面点击控车带 5 秒原位轻确认条与两段式快速车况回读。
+- **GT / HT 专属适配 & 车漆同步**：按当前有效车型自动选用 GT 或 HT SUV 专属布局（默认同步爱车页车漆，也可单独覆盖）；支持直接展示「电池温控运行中」及快充剩余时间。
+- **App 内小组件 Studio 与 3×3 按键选单**：设置页移除原生下拉框，轻点实时预览内的任意按键即可弹出 **Carbon 3×3 视觉图标选择器**自由互换功能槽位；桌面点击控车带 5 秒原位轻确认条与两段式快速车况回读。
+
+<p align="center">
+  <img src="screenshots/widget-config.png" width="245" alt="App 内桌面小组件设置页，支持 4x3 / 4x2 / 4x1 实时预览与车型切换">
+  <img src="screenshots/widget-slot-picker.png" width="245" alt="Carbon 3x3 视觉图标按键槽位选择弹窗">
+</p>
+
+<details>
+<summary>展开查看 GT 与 HT 三规格专属尺寸比例全对照</summary>
+
+<p align="center">
+  <img src="screenshots/widget-gt-ht-specs.png" width="700" alt="GT 展翼、GT 关门与 HT SUV 专属三规格比例全对照">
+</p>
+
+</details>
 
 <a name="hyptec-keys"></a>
 
@@ -107,9 +131,9 @@
 从爱车页蓝牙状态徽标或「全部功能 → 蓝牙钥匙」进入：
 
 <p align="center">
-  <img src="screenshots/bluetooth.png" width="225" alt="蓝牙钥匙主页及各管理入口">
-  <img src="screenshots/key-pairing.png" width="225" alt="手机钥匙开通流程和权限准备">
-  <img src="screenshots/key-paired.png" width="225" alt="完成配对和车辆确认后的钥匙状态">
+  <img src="screenshots/bluetooth.png" width="230" alt="蓝牙钥匙主页及各管理入口">
+  <img src="screenshots/key-health.png" width="230" alt="钥匙体检，核查本机证书、云端授权记录与同 keyId 重签">
+  <img src="screenshots/key-emergency.png" width="230" alt="云端应急钥匙 0626，120 秒拉把手免钥匙解锁倒计时">
 </p>
 
 | 功能入口 | 说明 |
@@ -122,15 +146,16 @@
 | **云端应急钥匙（`0626`）** | 没带实体钥匙或蓝牙未连时，通过车联网下发远程免钥匙授权，成功后 **2 分钟内直接拉动主驾门把手即可解锁上电**（带实时倒计时）。 |
 
 <details>
-<summary>展开查看无感用车、校准、体检、诊断和连接修复</summary>
+<summary>展开查看配对流程、无感用车、校准、诊断和连接修复</summary>
 
 <p align="center">
+  <img src="screenshots/key-pairing.png" width="225" alt="手机钥匙开通流程和权限准备">
+  <img src="screenshots/key-paired.png" width="225" alt="完成配对和车辆确认后的钥匙状态">
   <img src="screenshots/key-passive.png" width="225" alt="无感用车与后台保活">
-  <img src="screenshots/key-calibration.png" width="225" alt="感应距离校准并收到车辆确认">
-  <img src="screenshots/key-health.png" width="225" alt="钥匙体检结果，本机证书与云端记录">
 </p>
 
 <p align="center">
+  <img src="screenshots/key-calibration.png" width="225" alt="感应距离校准并收到车辆确认">
   <img src="screenshots/key-diagnostics.png" width="225" alt="蓝牙连接诊断，含手机权限、配对和信号">
   <img src="screenshots/key-repair.png" width="225" alt="连接修复与重新搜索">
 </p>
@@ -142,35 +167,45 @@
 ## 🌡️ 温控 · 空调预设、座椅、电池温控与滚轮预约
 
 <p align="center">
-  <img src="screenshots/climate.png" width="245" alt="温控首页，包含温度、风量、速冷、速热与空调开关">
-  <img src="screenshots/seat-controls.png" width="245" alt="主驾驶座椅面板，选择加热或通风档位">
+  <img src="screenshots/climate.png" width="230" alt="Carbon v8 温控首页，支持开启前预设温度与风量、速冷速热与座椅控制">
+  <img src="screenshots/battery-thermal.png" width="230" alt="电池温控 12 节电芯透视热管理面板，严格遵循真实回读">
+  <img src="screenshots/climate-timer-wheel.png" width="230" alt="Carbon 双列滚轮预约空调与冷暖光谱滑块">
 </p>
 
 - **开启前预设目标参数**：空调关闭状态下可先设定目标温度（18–32°C，0.5°C 步进）、风量（1–9 档）或自动风量，点开启即严格按设定值下发并消除滑块回弹。
 - **速冷 / 速热 & 座椅舒适**：一键速冷/速热方案，主副驾三档座椅加热与通风（同侧互斥并支持一键全关），以及透气模式、座舱杀菌。
-- **电池温控（1.0.0 完整接入）**：爱车「更多功能」首格与温控/能源页均可直达，支持开启/关闭电池预加热并回读真实状态。
+- **电池温控（1.0.0 完整接入）**：爱车「更多功能」首格与温控/能源页均可直达，展示 12 节电芯热管理视图，支持开启/关闭电池预加热并回读真实状态。
 - **Carbon 滚轮预约空调**：告别原生弹窗，采用 iOS 风格双列滚轮时间选择器 + 冷暖光谱滑块 + 快捷周期，保存后强制回读服务端真实状态。
+
+<details>
+<summary>展开查看座椅舒适调节面板</summary>
+
+<p align="center">
+  <img src="screenshots/seat-controls.png" width="245" alt="主驾驶座椅面板，选择加热或通风档位">
+</p>
+
+</details>
 
 <a name="hyptec-energy"></a>
 
 ## ⚡ 能源 · 免费权益充电全链路与实时启停
 
 <p align="center">
-  <img src="screenshots/energy.png" width="230" alt="能源概览，展示剩余电量、预计续航、扫码与补能记录入口">
-  <img src="screenshots/charge-rights.png" width="230" alt="权益卡包，演示可用额度与抵扣记录">
-  <img src="screenshots/charge-stations.png" width="230" alt="免费权益电站，按名称或商圈搜索并筛选">
+  <img src="screenshots/energy.png" width="230" alt="Carbon v8 能源概览，展示电量圆环、电池温控、行程与补能入口">
+  <img src="screenshots/charge-stations.png" width="230" alt="免费权益电站，支持 3/5/10/20km 双源距离筛选与自动刷新">
+  <img src="screenshots/charge-station-detail.png" width="230" alt="电站详情，含权益校验、免停去重与分时电价概览">
 </p>
 
 - **能源概览与电池温控**：实时电量圆环与分节电量条、续航、最近行驶总耗电与平均电耗、分时段电量走势及驱动/空调/其他用电占比。
 - **权益卡包 & 周边 20km 免费权益站**：支持查看剩余免费额度与抵扣记录，关键词搜索电站，提供 `3km / 5km / 10km / 20km` 双源距离筛选并自动刷新；电站详情支持 **24 小时分时电价明细弹窗**、免停规则去重与单列竖排枪位列表（**尾号 4 位加大突出**），权益卡明确显示「✓ 已选择」。
 - **Carbon 滚轮预约充电**：单次模式配备横向日期胶囊条与谷电快捷预设，周期模式支持按星期重复。
 
-### 扫码、插枪校验、WebSocket 实时监控与结算
+### 扫码、24h 分时电价、WebSocket 实时监控与结算
 
 <p align="center">
-  <img src="screenshots/charge-scan.png" width="225" alt="扫码取景框和闪光灯、相册入口">
-  <img src="screenshots/charge-connector.png" width="225" alt="充电枪详情，查看枪状态、计价、权益和启动按钮">
-  <img src="screenshots/charge-live.png" width="225" alt="实时充电，显示电量、功率、电压和电流">
+  <img src="screenshots/charge-station-prices.png" width="230" alt="24 小时各时段电价明细，支持全时段自动抵扣提示">
+  <img src="screenshots/charge-connector.png" width="230" alt="充电枪详情，查看枪状态、计价、已选择权益卡与启动按钮">
+  <img src="screenshots/charge-live.png" width="230" alt="实时充电，展示电量、功率、电压、电流与车端剩余时间">
 </p>
 
 1. **离线双引擎扫码**：支持相机取景框、手电筒补光及相册选图，内置 `BarcodeDetector` + `jsQR` 离线双引擎解析。
@@ -179,16 +214,21 @@
 4. **账单与过程曲线**：结算后优先展示真实实付 `payFee` 与权益抵扣明细，补能记录支持查看单次充电功率与 SOC 曲线。
 
 <details>
-<summary>展开查看预约充电、充电提醒和结算</summary>
+<summary>展开查看权益卡包、扫码、滚轮预约充电、提醒卡片、结算与账单记录</summary>
 
 <p align="center">
-  <img src="screenshots/charge-schedule.png" width="220" alt="预约充电面板，显示下次启动时间和计划选项">
-  <img src="screenshots/charging-banner.png" width="220" alt="充电进行时的能源页状态卡">
-  <img src="screenshots/charging-float.png" width="220" alt="在温控页通过悬浮充电提醒返回实时充电">
+  <img src="screenshots/charge-rights.png" width="225" alt="权益卡包，可用额度与抵扣记录">
+  <img src="screenshots/charge-scan.png" width="225" alt="扫码取景框和闪光灯、相册入口">
+  <img src="screenshots/charge-schedule.png" width="225" alt="预约充电面板，Carbon 滚轮选时与重复周期">
 </p>
 
 <p align="center">
-  <img src="screenshots/charge-settled.png" width="245" alt="充电结束后的费用与抵扣结算">
+  <img src="screenshots/charging-banner.png" width="225" alt="充电进行时的能源页状态卡">
+  <img src="screenshots/charging-float.png" width="225" alt="在其他页通过悬浮充电提醒返回实时充电">
+  <img src="screenshots/charge-settled.png" width="225" alt="充电结束后的费用与抵扣结算">
+</p>
+
+<p align="center">
   <img src="screenshots/charge-bills.png" width="245" alt="当前账号的充电订单与支付状态">
   <img src="screenshots/charge-history.png" width="245" alt="本车充电过程记录及起止电量">
 </p>
@@ -200,8 +240,9 @@
 ## 📊 行程 · Carbon 三列日期滚轮与能耗统计
 
 <p align="center">
-  <img src="screenshots/trips.png" width="245" alt="行程统计，按日、周、月或自定义日期查看">
-  <img src="screenshots/trip-detail.png" width="245" alt="行程详情，展示起终点、轨迹和驾驶数据">
+  <img src="screenshots/trips.png" width="230" alt="Carbon v8 行程统计，按全部、日、周、月或自定义日期查看">
+  <img src="screenshots/trip-dates-wheel.png" width="230" alt="Carbon 三列日期滚轮（年/月/日）与快捷区间胶囊">
+  <img src="screenshots/trip-detail.png" width="230" alt="行程详情，展示起终点、驾驶指标与能耗分项">
 </p>
 
 - **爱车 → 最近一次行程**：直览距离、时长、起终点坐标与总里程，点击直入详情。
@@ -213,28 +254,39 @@
 ## 🛡️ 守护 · 车外画面面板内嵌直播、哨兵与停车寻车
 
 <p align="center">
-  <img src="screenshots/guardian.png" width="225" alt="守护页，包含哨兵模式、预约、车外画面和停车位置">
-  <img src="screenshots/sentry-schedule.png" width="225" alt="哨兵预约，选择今天或明天以及启动时间">
-  <img src="screenshots/camera-views.png" width="225" alt="车外画面，切换前、后、左、右机位并播放">
+  <img src="screenshots/guardian.png" width="230" alt="Carbon v8 守护页，双列 Bento 布局">
+  <img src="screenshots/camera-views.png" width="230" alt="车外画面面板内嵌直播视图，前/后/左/右机位一键切换">
+  <img src="screenshots/sentry-schedule.png" width="230" alt="哨兵预约，Carbon 双列滚轮与快捷时刻胶囊">
 </p>
 
 - **车外画面面板内嵌直播 + 竖屏全屏（1.0.0 重构）**：取消旧版独立弹窗，基于原生 `TextureView` 在「车外画面」面板圆角视口内直接内嵌 TRTC 实时画面；支持拖拽扩窗实时同步视口、无缝切换前/后/左/右机位、关闭或切后台自动释放房间；右下角常驻**竖屏全屏**键，全屏后支持双击与双指捏合 `1×–3×` 缩放及拖动平移。
 - **哨兵模式 & Carbon 滚轮预约**：查看哨兵开关状态、支持「30 分钟后 / 1 小时后 / 今晚 22:00 / 明早 08:00」等快捷时刻与滚轮预约，回读车端确认结果。
 - **停车位置与驻车照片**：展示车辆最近一次上报定位与时间，支持原位「闪灯寻车 / 鸣笛寻车」以及最多 8 张环视驻车照片查看。
 
+<details>
+<summary>展开查看停车位置寻车与守护记录</summary>
+
 <p align="center">
   <img src="screenshots/parking.png" width="245" alt="停车位置面板，提供闪灯、鸣笛和驻车照片区域">
   <img src="screenshots/guard-events.png" width="245" alt="守护记录面板">
 </p>
 
+</details>
+
 <a name="hyptec-account"></a>
 
-## ⚙️ 我的 · 视觉偏好、3D 展厅设置与安全清理
+## ⚙️ 我的 · 视觉偏好、3D 展厅设置、存储清理与版本信息
 
 <p align="center">
-  <img src="screenshots/sign-in.png" width="225" alt="登录页，提供短信验证码或密码登录">
-  <img src="screenshots/profile.png" width="225" alt="我的页面，进入账号信息、关联车辆和设置">
-  <img src="screenshots/settings.png" width="225" alt="设置页，外观、字号、3D、动效和充电提醒">
+  <img src="screenshots/profile.png" width="230" alt="Carbon v8 我的页面，进入账号信息、关联车辆与设置">
+  <img src="screenshots/settings.png" width="230" alt="设置页，外观、字号、3D 车辆展示、桌面小组件与存储清理">
+  <img src="screenshots/model-settings.png" width="230" alt="3D 车辆展示设置，实时同步当前车漆与车型切换">
+</p>
+
+<p align="center">
+  <img src="screenshots/storage-manage.png" width="230" alt="存储与缓存清理，多色分层占比条与蓝牙钥匙凭证已保护徽章">
+  <img src="screenshots/about-sheet.png" width="230" alt="关于昊铂轻控 v1.0.0 · Carbon v8">
+  <img src="screenshots/sign-in.png" width="230" alt="登录页，提供短信验证码或密码登录">
 </p>
 
 - **账号与关联车辆**：支持手机号短信验证码与密码登录，冷启动加密本地缓存零闪屏直进爱车页；支持在绑定车辆间切换。
